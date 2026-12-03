@@ -1,0 +1,16 @@
+{
+  "name": "cordova-plugin-davatar-share",
+  "version": "1.0.0-rc.1",
+  "description": "Open the native share sheet on Android, iPhone and iPad from a Cordova app.",
+  "license": "UNLICENSED",
+  "cordova": {
+    "id": "cordova-plugin-davatar-share",
+    "platforms": ["android", "ios"]
+  },
+  "keywords": ["cordova", "ecosystem:cordova", "cordova-android", "cordova-ios", "share"],
+  "files": ["plugin.xml", "www", "src", "types"],
+  "types": "types/index.d.ts",
+  "scripts": {
+    "test": "node --test test/share.test.js"
+  }
+}

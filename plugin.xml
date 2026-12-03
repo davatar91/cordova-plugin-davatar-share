@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        id="cordova-plugin-davatar-share" version="1.0.0-rc.1">
+    <name>Davatar Share</name>
+    <engines>
+        <engine name="cordova-android" version=">=15.0.0" />
+        <engine name="cordova-ios" version=">=8.2.0" />
+    </engines>
+    <js-module src="www/share.js" name="DavatarShare">
+        <clobbers target="cordova.plugins.davatarShare" />
+    </js-module>
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="DavatarShare">
+                <param name="android-package" value="vn.davatar.share.DavatarShare" />
+            </feature>
+        </config-file>
+        <config-file target="AndroidManifest.xml" parent="/manifest/application">
+            <provider android:name="vn.davatar.share.DavatarShareProvider"
+                      android:authorities="${applicationId}.davatarshare.files"
+                      android:exported="false"
+                      android:grantUriPermissions="true">
+                <meta-data android:name="android.support.FILE_PROVIDER_PATHS"
+                           android:resource="@xml/davatar_share_paths" />
+            </provider>
+        </config-file>
+        <source-file src="src/android/DavatarShare.java" target-dir="src/vn/davatar/share" />
+        <source-file src="src/android/ShareAttachments.java" target-dir="src/vn/davatar/share" />
+        <source-file src="src/android/DavatarShareProvider.java" target-dir="src/vn/davatar/share" />
+        <resource-file src="src/android/davatar_share_paths.xml" target="res/xml/davatar_share_paths.xml" />
+    </platform>
+    <platform name="ios">
+        <config-file target="config.xml" parent="/*">
+            <feature name="DavatarShare">
+                <param name="ios-package" value="DavatarShare" />
+            </feature>
+        </config-file>
+        <source-file src="src/ios/DavatarShare.swift" />
+    </platform>
+</plugin>

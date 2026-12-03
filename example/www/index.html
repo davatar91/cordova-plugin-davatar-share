@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <title>Chia sẻ nội dung</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="cordova.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Chia sẻ nội dung</h1>
+    <fieldset id="actions" disabled>
+      <legend>Chọn nội dung để chia sẻ</legend>
+      <button type="button" data-kind="text"><span>Chia sẻ lời nhắn</span><span aria-hidden="true">↗</span></button>
+      <button type="button" data-kind="link"><span>Chia sẻ lời nhắn kèm liên kết</span><span aria-hidden="true">↗</span></button>
+      <button type="button" data-kind="image"><span>Chia sẻ một ảnh JPG</span><span aria-hidden="true">↗</span></button>
+      <button type="button" data-kind="gallery"><span>Chia sẻ ba ảnh</span><span aria-hidden="true">↗</span></button>
+      <button type="button" data-kind="pdf"><span>Chia sẻ biên nhận PDF</span><span aria-hidden="true">↗</span></button>
+    </fieldset>
+    <p id="status" role="status" aria-live="polite">Đang kết nối với thiết bị…</p>
+  </main>
+</body>
+</html>
