@@ -8,7 +8,7 @@ Trong thư mục gốc của repo, chạy `npm pack` và ghi lại tên gói `.t
 
 ```sh
 cordova plugin add cordova-plugin-file
-cordova plugin add cordova-plugin-davatar-share@file:../cordova-plugin-davatar-share-1.0.0-rc.1.tgz
+cordova plugin add cordova-plugin-davatar-share@file:../cordova-plugin-davatar-share-1.0.0-rc.2.tgz
 ```
 
 Với Android, bật USB debugging trên điện thoại đã kết nối rồi chạy các lệnh sau từ `example`.
@@ -24,6 +24,8 @@ Với iPhone hoặc iPad, thực hiện trên macOS có Xcode, kết nối thi�
 cordova platform add ios@8.2.0
 cordova run ios --device
 ```
+
+Để thử mức tối thiểu trong một app mẫu mới, thay dòng thêm nền tảng bằng `cordova platform add ios@8.0.0` và dùng bản Xcode tương thích. Với app đã cài Cordova iOS 8.x, có thể giữ lại nền tảng hiện tại.
 
 Trong lần thử tiếp theo, có thể dùng `cordova run android` hoặc `cordova run ios` trên máy ảo để kiểm tra thao tác mở và đóng bảng. Thử gửi tới Zalo, Messenger hoặc email bằng thiết bị có cài ứng dụng nhận và tài khoản thử.
 
@@ -44,3 +46,4 @@ Các hàng dưới đây là ca cần chạy. Ghi model, phiên bản hệ đi�
 3. Trên iPad, thử đứng, ngang và chia đôi màn hình. Bảng bật ra gần nút vừa chạm. Chạm ngoài bảng để đóng.
 4. Bật TalkBack hoặc VoiceOver, tìm từng nút theo tên, kích hoạt, đóng bảng và thử nút kế tiếp. Phóng to chữ để kiểm tra nhãn dài vẫn đọc được.
 5. Với một ứng dụng nhận cho phép lưu nháp, đính kèm ảnh và PDF trong các lần thử riêng. Quay về ứng dụng mẫu rồi mở lại bản nháp để kiểm tra nội dung tệp.
+6. Trên iOS 13, thử chia sẻ PDF với `name: 'Biên nhận'` và `mimeType: 'application/pdf'`. Kiểm tra app nhận hiển thị `Biên nhận.pdf` và mở được tài liệu.

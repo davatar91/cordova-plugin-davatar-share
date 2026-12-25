@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
         xmlns:android="http://schemas.android.com/apk/res/android"
-        id="cordova-plugin-davatar-share" version="1.0.0-rc.1">
+        id="cordova-plugin-davatar-share" version="1.0.0-rc.2">
     <name>Davatar Share</name>
     <engines>
         <engine name="cordova-android" version=">=15.0.0" />
-        <engine name="cordova-ios" version=">=8.2.0" />
+        <engine name="cordova-ios" version=">=8.0.0" />
     </engines>
     <js-module src="www/share.js" name="DavatarShare">
         <clobbers target="cordova.plugins.davatarShare" />

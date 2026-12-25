@@ -1,6 +1,6 @@
 {
   "name": "cordova-plugin-davatar-share",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "description": "Open the native share sheet on Android, iPhone and iPad from a Cordova app.",
   "license": "UNLICENSED",
   "cordova": {

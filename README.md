@@ -7,10 +7,10 @@ Mở bảng chia sẻ của Android, iPhone và iPad từ một nút trong ứng
 Trong thư mục plugin chạy `npm pack`. Ví dụ dưới đây giả sử bạn đặt gói vừa tạo vào thư mục gốc của ứng dụng Cordova và chạy lệnh tại đó.
 
 ```sh
-cordova plugin add cordova-plugin-davatar-share@file:./cordova-plugin-davatar-share-1.0.0-rc.1.tgz
+cordova plugin add cordova-plugin-davatar-share@file:./cordova-plugin-davatar-share-1.0.0-rc.2.tgz
 ```
 
-Khi phát triển, có thể cài trực tiếp bằng `cordova plugin add /path/to/cordova-plugin-davatar-share`. Bản RC khai báo `cordova-android >=15.0.0` hoặc `cordova-ios >=8.2.0`. Cấu hình tham chiếu là Android min SDK 24 và iOS/iPadOS deployment target 15 với Xcode 27. Ứng dụng quản lý cấu hình build của từng nền tảng. [Cordova Android](https://cordova.apache.org/docs/en/latest/guide/platforms/android/) · [Cordova iOS](https://cordova.apache.org/announcements/2026/11/09/cordova-ios-8.2.0.html)
+Khi phát triển, có thể cài trực tiếp bằng `cordova plugin add /path/to/cordova-plugin-davatar-share`. Từ bản `1.0.0-rc.2`, plugin yêu cầu `cordova-ios >=8.0.0` hoặc `cordova-android >=15.0.0`. App đang dùng Cordova iOS 8.0.x hoặc 8.1.x có thể giữ nguyên phiên bản nền tảng khi cài plugin. Cordova iOS 8.0 hỗ trợ deployment target từ iOS 13 với bộ Xcode tương thích. Với Xcode 27, Cordova iOS 8.2.0 hỗ trợ mức sàn iOS 15. Android dùng min SDK tham chiếu 24. [Cordova iOS 8.0](https://cordova.apache.org/announcements/2025/11/23/cordova-ios-8.0.0.html) · [Cordova iOS 8.2](https://cordova.apache.org/announcements/2026/11/09/cordova-ios-8.2.0.html) · [Cordova Android](https://cordova.apache.org/docs/en/latest/guide/platforms/android/)
 
 ## Chia sẻ từ một nút
 
@@ -86,7 +86,7 @@ Trong bản checkout, chạy `npm test` để kiểm tra API JavaScript. Xem [�
 | Cordova Android 15.1.0, JDK 17, SDK 36 | Cài plugin từ gói `.tgz`, gỡ, cài lại và build APK debug. |
 | Android 7 (API 24), Android 16 (API 36), Android 17 (API 37) trên máy ảo và Samsung SM-A165F chạy Android 16 | Cả bốn môi trường đạt tám ca. Ứng dụng nhận độc lập đọc đúng lời nhắn, URL, tên tệp tiếng Việt, MIME, số lượng và SHA-256 của ảnh/PDF. Đạt cả ba ca bấm trùng rồi đóng/mở lại, tệp lỗi ở vị trí thứ hai và chia sẻ lại URI `content://`. |
 | Android 11 (API 30) và Android 13 (API 33) trên máy ảo | Cả hai đạt năm ca chọn lọc gồm PDF tên Unicode, ba ảnh khác nhau, tệp thứ hai bị thiếu, bấm trùng rồi đóng/mở lại và chia sẻ lại `content://`. Nội dung tệp tại ứng dụng nhận khớp với tệp gốc. |
-| Cordova iOS 8.2.0 trên Windows | Cài được gói, chạy được `cordova prepare ios`, xác nhận file Swift thuộc Xcode Compile Sources và dịch vụ được đăng ký trong config.xml. |
+| Cordova iOS 8.0.0, 8.0.1, 8.1.0, 8.1.1 và 8.2.0 trên Windows | Đã cài gói RC.2 vào dự án sạch và chạy thành công `cordova prepare ios` ở cả năm phiên bản. Đã kiểm tra file Swift trong Xcode Compile Sources, dịch vụ native trong config.xml và API JavaScript được Cordova đăng ký. |
 
 Trên Samsung thử nghiệm, Android báo Zalo và Gmail đăng ký nhận văn bản, PDF và nhiều ảnh. Việc nhận nội dung đầu cuối đã được đo bằng một ứng dụng kiểm thử riêng. Cần thử với tài khoản kiểm thử để xác nhận hành vi trong từng dịch vụ.
 

@@ -2,6 +2,7 @@
 import Cordova
 #endif
 import Foundation
+import MobileCoreServices
 import UIKit
 import UniformTypeIdentifiers
 
@@ -35,6 +36,19 @@ private enum ShareFiles {
             .standardizedFileURL.resolvingSymlinksInPath()
         return ["Documents", "Library/Caches", "Library/Application Support", "Library/NoCloud",
                 "Library/Cloud", "tmp"].map { home.appendingPathComponent($0, isDirectory: true) }
+    }
+
+    static func preferredExtension(forMIMEType mime: String) -> String? {
+        if #available(iOS 14.0, *) {
+            return UTType(mimeType: mime)?.preferredFilenameExtension
+        }
+        guard let identifier = UTTypeCreatePreferredIdentifierForTag(
+            kUTTagClassMIMEType, mime as CFString, nil
+        )?.takeRetainedValue() else { return nil }
+        guard let extensionTag = UTTypeCopyPreferredTagWithClass(
+            identifier, kUTTagClassFilenameExtension
+        )?.takeRetainedValue() else { return nil }
+        return extensionTag as String
     }
 
     static func items(for options: [String: Any]) throws -> [Any] {
@@ -111,7 +125,7 @@ private enum ShareFiles {
                 // UIKit derives a file URL's type from its extension. Preserve explicit
                 // extensions and recover one for display names such as "Receipt".
                 if (filename as NSString).pathExtension.isEmpty {
-                    let mimeExtension = (file["mimeType"] as? String).flatMap { UTType(mimeType: $0)?.preferredFilenameExtension }
+                    let mimeExtension = (file["mimeType"] as? String).flatMap(preferredExtension(forMIMEType:))
                     let ext = mimeExtension ?? source.pathExtension
                     if !ext.isEmpty { filename += "." + ext }
                 }
@@ -176,10 +190,12 @@ final class DavatarShare: CDVPlugin {
 
     @MainActor private func presenter() -> UIViewController? {
         guard let controller = viewController, let window = controller.viewIfLoaded?.window,
-              window.windowScene?.activationState == .foregroundActive,
               controller.presentedViewController == nil, !controller.isBeingDismissed,
               controller.transitionCoordinator == nil else { return nil }
-        return controller
+        if let scene = window.windowScene {
+            return scene.activationState == .foregroundActive ? controller : nil
+        }
+        return UIApplication.shared.applicationState == .active ? controller : nil
     }
 
     @MainActor private func present(_ items: [Any], anchor: [String: NSNumber]?, request id: UUID) {
